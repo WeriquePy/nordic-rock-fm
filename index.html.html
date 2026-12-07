@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDIC ROCK FM | Ao Vivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Oswald & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                        rock: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        abyss: {
+                            950: '#040609',
+                            900: '#090d14',
+                            850: '#0f1622',
+                            800: '#162030',
+                        },
+                        frost: {
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        flame: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fundo Escuro Texturizado em Obsidiana */
+        body {
+            background-color: #040609;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L30 60 M15 15 L30 30 L45 15' fill='none' stroke='%23ffffff' stroke-opacity='0.02' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        /* Painel Metálico Escuro */
+        .rock-panel {
+            background: linear-gradient(165deg, rgba(15, 22, 34, 0.94) 0%, rgba(7, 10, 16, 0.98) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        /* Estilização do Player de Áudio Nativo no Modo Escuro */
+        audio {
+            color-scheme: dark;
+            border-radius: 0.75rem;
+            height: 44px;
+        }
+
+        /* Scrollbar Discreta */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040609;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+    </style>
+</head>
+<body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between py-8 px-4 sm:px-6 selection:bg-frost-400 selection:text-abyss-950">
+
+    <!-- Container Central Único -->
+    <main class="w-full max-w-2xl mx-auto space-y-6 my-auto">
+
+        <!-- ================================================================= -->
+        <!-- 1. PLAYER DA TRANSMISSÃO AO VIVO                                  -->
+        <!-- ================================================================= -->
+        <section aria-label="Player Ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            
+            <!-- Brilho Superior Sutil -->
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-frost-400/20 blur-3xl rounded-full"></div>
+
+            <!-- Cabeçalho do Player: Badge AO VIVO + Botão Editar Stream -->
+            <div class="relative z-10 flex items-center justify-between gap-3 mb-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-rock font-bold tracking-widest uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                    <span>AO VIVO</span>
+                </div>
+
+                <!-- Botão Discreto para Alterar URL do Stream -->
+                <button type="button" id="toggle-url-btn" class="text-xs text-slate-400 hover:text-frost-300 transition-colors flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-abyss-950/70 border border-white/10">
+                    <i class="fa-solid fa-gear text-frost-400"></i>
+                    <span>Stream URL</span>
+                </button>
+            </div>
+
+            <!-- Identidade Visual da Rádio -->
+            <div class="relative z-10 text-center mb-6">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-abyss-950 border border-frost-400/40 shadow-[0_0_25px_rgba(56,189,248,0.2)] mb-3">
+                    <span class="font-display text-3xl font-black text-frost-400">ᛏ</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
+                    NORDIC <span class="text-frost-400">ROCK</span> FM
+                </h1>
+                <p class="font-rock text-xs sm:text-sm uppercase tracking-[0.22em] text-flame-400 mt-1.5 font-medium">
+                    O espírito do Rock &amp; do Norte ao vivo
+                </p>
+            </div>
+
+            <!-- Painel Oculto para Trocar URL do Stream MP3 -->
+            <div id="url-editor-box" class="hidden relative z-10 mb-5 p-3.5 rounded-2xl bg-abyss-950/90 border border-frost-400/30">
+                <label for="stream-url-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                    Endereço do Stream (MP3 / Icecast / Shoutcast)
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="stream-url-input" value="http://192.168.10.8:8000/nordicfm.mp3" class="flex-1 px-3 py-2 rounded-xl bg-abyss-900 border border-white/10 text-xs font-mono text-frost-300 focus:outline-none focus:border-frost-400">
+                    <button type="button" id="save-url-btn" class="px-4 py-2 rounded-xl bg-frost-500 hover:bg-frost-400 text-abyss-950 font-rock font-bold text-xs uppercase tracking-wider transition-colors">
+                        Aplicar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Player HTML5 Nativo Estilizado -->
+            <div class="relative z-10 bg-abyss-950/90 p-3.5 sm:p-4 rounded-2xl border border-white/10 shadow-inner">
+                <audio id="radio-audio" controls preload="none" class="w-full">
+                    <source id="radio-source" src="http://192.168.10.8:8000/nordicfm.mp3" type="audio/mpeg">
+                    Seu navegador não suporta o player de áudio.
+                </audio>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-tower-broadcast text-frost-400"></i>
+                        <span id="stream-status-text">Pronto para transmitir</span>
+                    </span>
+                    <span class="font-mono text-slate-500">128kbps MP3</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. MURAL DE COMENTÁRIOS & PEDIDOS AO VIVO                         -->
+        <!-- ================================================================= -->
+        <section aria-label="Mural ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-fire text-flame-500 text-lg"></i>
+                    <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
+                        Mural &amp; Pedidos Ao Vivo
+                    </h2>
+                </div>
+                <span id="comment-count" class="text-xs font-mono text-frost-300 bg-frost-500/10 border border-frost-400/25 px-2.5 py-0.5 rounded-full">
+                    3 recados
+                </span>
+            </div>
+
+            <!-- Formulário de Novo Comentário / Pedido -->
+            <form id="comment-form" class="space-y-3 mb-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="user-name" class="sr-only">Seu Nome</label>
+                        <input type="text" id="user-name" required maxlength="40" placeholder="Seu nome (ex: Ragnar)" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
+                    </div>
+                    <div>
+                        <label for="user-city" class="sr-only">Cidade / Reino</label>
+                        <input type="text" id="user-city" required maxlength="40" placeholder="Cidade / Estado" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <label for="user-message" class="sr-only">Seu pedido ou comentário</label>
+                    <input type="text" id="user-message" required maxlength="180" placeholder="Deixe seu comentário ou peça uma música..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-flame-500 to-amber-500 hover:brightness-110 active:scale-[0.98] text-abyss-950 font-rock font-bold text-sm uppercase tracking-wider transition-all shrink-0 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(249,115,22,0.25)]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Enviar</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Feed de Comentários em Tempo Real -->
+            <div id="comments-feed" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                
+                <!-- Comentário 1 -->
+                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-400">Rodrigo M.</span>
+                            <span class="text-xs text-slate-500">• São Paulo, SP</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500">há 3 min</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                        Som pesado demais! Manda <strong class="text-flame-400">Amon Amarth — Twilight of the Thunder God</strong> aí na sequência! 🤘
+                    </p>
+                </article>
+
+                <!-- Comentário 2 -->
+                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-400">Camila Valkyrie</span>
+                            <span class="text-xs text-slate-500">• Curitiba, PR</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500">há 9 min</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                        Ligada na Nordic Rock FM aqui no trabalho. Toca um clássico do <strong class="text-frost-300">Ghost</strong> ou <strong class="text-frost-300">Sabaton</strong>! ❄️🔥
+                    </p>
+                </article>
+
+                <!-- Comentário 3 -->
+                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-flame-400">Henrik Eriksson</span>
+                            <span class="text-xs text-slate-500">• Florianópolis, SC</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500">há 18 min</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                        Qualidade de áudio impecável! Um brinde a todos os irmãos do Rock. Skål! 🍻
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Minimalista -->
+    <footer class="text-center text-xs text-slate-500 mt-8">
+        <p class="font-display tracking-widest text-slate-400">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ • NORDIC ROCK FM</p>
+    </footer>
+
+    <!-- Lógica JavaScript: Controle de Stream & Mural Ao Vivo -->
+    <script>
+        // 1. Editor Rápido da URL do Stream
+        const toggleUrlBtn = document.getElementById('toggle-url-btn');
+        const urlEditorBox = document.getElementById('url-editor-box');
+        const streamUrlInput = document.getElementById('stream-url-input');
+        const saveUrlBtn = document.getElementById('save-url-btn');
+        const radioAudio = document.getElementById('radio-audio');
+        const radioSource = document.getElementById('radio-source');
+        const streamStatusText = document.getElementById('stream-status-text');
+
+        toggleUrlBtn.addEventListener('click', () => {
+            urlEditorBox.classList.toggle('hidden');
+        });
+
+        saveUrlBtn.addEventListener('click', () => {
+            const newUrl = streamUrlInput.value.trim();
+            if (!newUrl) return;
+
+            const wasPlaying = !radioAudio.paused;
+            radioSource.src = newUrl;
+            radioAudio.load();
+            urlEditorBox.classList.add('hidden');
+            streamStatusText.textContent = 'URL do stream atualizada';
+
+            if (wasPlaying) {
+                radioAudio.play().catch(() => {});
+            }
+        });
+
+        // Feedback visual de status do player nativo
+        radioAudio.addEventListener('playing', () => {
+            streamStatusText.innerHTML = '<span class="text-frost-300 font-semibold">Transmitindo ao vivo</span>';
+        });
+        radioAudio.addEventListener('pause', () => {
+            streamStatusText.textContent = 'Transmissão pausada';
+        });
+        radioAudio.addEventListener('waiting', () => {
+            streamStatusText.innerHTML = '<span class="text-flame-400">Conectando ao servidor...</span>';
+        });
+        radioAudio.addEventListener('error', () => {
+            streamStatusText.innerHTML = '<span class="text-red-400">Servidor offline ou inacessível</span>';
+        });
+
+        // 2. Mural de Comentários / Pedidos em Tempo Real
+        const commentForm = document.getElementById('comment-form');
+        const commentsFeed = document.getElementById('comments-feed');
+        const commentCountEl = document.getElementById('comment-count');
+        let totalComments = 3;
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('user-name');
+            const cityInput = document.getElementById('user-city');
+            const msgInput = document.getElementById('user-message');
+
+            const name = escapeHTML(nameInput.value.trim());
+            const city = escapeHTML(cityInput.value.trim());
+            const message = escapeHTML(msgInput.value.trim());
+
+            if (!name || !city || !message) return;
+
+            const newArticle = document.createElement('article');
+            newArticle.className = 'p-4 rounded-2xl bg-frost-500/10 border border-frost-400/40 transition-all';
+            newArticle.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                        <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-300">${name}</span>
+                        <span class="text-xs text-slate-400">• ${city}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-flame-400">Agora mesmo</span>
+                </div>
+                <p class="text-sm text-white leading-relaxed">${message}</p>
+            `;
+
+            commentsFeed.insertBefore(newArticle, commentsFeed.firstChild);
+            totalComments++;
+            commentCountEl.textContent = `${totalComments} recados`;
+
+            msgInput.value = '';
+            msgInput.focus();
+        });
+    </script>
+</body>
+</html>
