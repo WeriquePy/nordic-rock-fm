@@ -251,9 +251,20 @@
         <p class="font-display tracking-widest text-slate-400">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ • NORDIC ROCK FM</p>
     </footer>
 
-    <!-- Lógica JavaScript: Controle de Stream & Mural Ao Vivo -->
-    <script>
-        // 1. Editor Rápido da URL do Stream
+   <!-- SDK do Firebase (Banco em Tempo Real) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getDatabase, ref, push, onChildAdded, query, limitToLast } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+        const firebaseConfig = {
+            databaseURL: "https://nordic-rock-fm-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const chatRef = ref(db, "mural_ao_vivo");
+
+        // 1. Controle da URL do Stream
         const toggleUrlBtn = document.getElementById('toggle-url-btn');
         const urlEditorBox = document.getElementById('url-editor-box');
         const streamUrlInput = document.getElementById('stream-url-input');
@@ -262,32 +273,23 @@
         const radioSource = document.getElementById('radio-source');
         const streamStatusText = document.getElementById('stream-status-text');
 
-        toggleUrlBtn.addEventListener('click', () => {
-            urlEditorBox.classList.toggle('hidden');
-        });
+        toggleUrlBtn.addEventListener('click', () => urlEditorBox.classList.toggle('hidden'));
 
         saveUrlBtn.addEventListener('click', () => {
             const newUrl = streamUrlInput.value.trim();
             if (!newUrl) return;
-
             const wasPlaying = !radioAudio.paused;
             radioSource.src = newUrl;
             radioAudio.load();
             urlEditorBox.classList.add('hidden');
             streamStatusText.textContent = 'URL do stream atualizada';
-
-            if (wasPlaying) {
-                radioAudio.play().catch(() => {});
-            }
+            if (wasPlaying) radioAudio.play().catch(() => {});
         });
 
-        // Feedback visual de status do player nativo
         radioAudio.addEventListener('playing', () => {
             streamStatusText.innerHTML = '<span class="text-frost-300 font-semibold">Transmitindo ao vivo</span>';
         });
-        radioAudio.addEventListener('pause', () => {
-            streamStatusText.textContent = 'Transmissão pausada';
-        });
+        radioAudio.addEventListener('pause', () => streamStatusText.textContent = 'Transmissão pausada');
         radioAudio.addEventListener('waiting', () => {
             streamStatusText.innerHTML = '<span class="text-flame-400">Conectando ao servidor...</span>';
         });
@@ -295,11 +297,13 @@
             streamStatusText.innerHTML = '<span class="text-red-400">Servidor offline ou inacessível</span>';
         });
 
-        // 2. Mural de Comentários / Pedidos em Tempo Real
+        // 2. Chat Ao Vivo em Tempo Real (Firebase)
         const commentForm = document.getElementById('comment-form');
         const commentsFeed = document.getElementById('comments-feed');
         const commentCountEl = document.getElementById('comment-count');
-        let totalComments = 3;
+        let totalComments = 0;
+
+        commentsFeed.innerHTML = '';
 
         function escapeHTML(str) {
             const div = document.createElement('div');
@@ -307,39 +311,63 @@
             return div.innerHTML;
         }
 
+        function formatarHora(timestamp) {
+            if (!timestamp) return 'Agora';
+            const data = new Date(timestamp);
+            return data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
         commentForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
             const nameInput = document.getElementById('user-name');
             const cityInput = document.getElementById('user-city');
             const msgInput = document.getElementById('user-message');
 
-            const name = escapeHTML(nameInput.value.trim());
-            const city = escapeHTML(cityInput.value.trim());
-            const message = escapeHTML(msgInput.value.trim());
+            const name = nameInput.value.trim();
+            const city = cityInput.value.trim();
+            const message = msgInput.value.trim();
 
             if (!name || !city || !message) return;
 
+            push(chatRef, {
+                name: name,
+                city: city,
+                message: message,
+                timestamp: Date.now()
+            });
+
+            msgInput.value = '';
+            msgInput.focus();
+        });
+
+        const recentChatQuery = query(chatRef, limitToLast(50));
+        onChildAdded(recentChatQuery, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+
             const newArticle = document.createElement('article');
-            newArticle.className = 'p-4 rounded-2xl bg-frost-500/10 border border-frost-400/40 transition-all';
+            newArticle.className = 'p-4 rounded-2xl bg-abyss-950/85 border border-frost-400/25 transition-all';
             newArticle.innerHTML = `
                 <div class="flex items-center justify-between gap-2 mb-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-300">${name}</span>
-                        <span class="text-xs text-slate-400">• ${city}</span>
+                        <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-300">${escapeHTML(data.name)}</span>
+                        <span class="text-xs text-slate-400">• ${escapeHTML(data.city)}</span>
                     </div>
-                    <span class="text-[11px] font-semibold text-flame-400">Agora mesmo</span>
+                    <span class="text-[11px] font-semibold text-flame-400">${formatarHora(data.timestamp)}</span>
                 </div>
-                <p class="text-sm text-white leading-relaxed">${message}</p>
+                <p class="text-sm text-white leading-relaxed">${escapeHTML(data.message)}</p>
             `;
 
             commentsFeed.insertBefore(newArticle, commentsFeed.firstChild);
             totalComments++;
             commentCountEl.textContent = `${totalComments} recados`;
-
-            msgInput.value = '';
-            msgInput.focus();
         });
     </script>
+```[cite: 7]
+
+* **O que fica intacto:** Todo o visual, o player e o link `trycloudflare.com` que você já colocou no `<source>` continuam exatamente iguais.
+* **Onde salva:** Clique em **Commit changes** no GitHub, aguarde cerca de 1 minuto para o site atualizar, recarregue com **Ctrl + F5** e mande um teste no mural.
+
+Se quiser, depois que você fizer o primeiro teste no mural, podemos conferir juntos se apareceu lá na aba **Dados** do Firebase.
 </body>
 </html>
