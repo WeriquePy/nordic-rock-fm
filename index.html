@@ -115,6 +115,41 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #38bdf8;
         }
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            height: 24px;
+            margin-bottom: 10px;
+        }
+
+        .eq-bar {
+            width: 4px;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(to top, #f97316, #38bdf8);
+            opacity: 0.45;
+            transition: opacity 0.2s ease;
+        }
+
+        .eq-bars.is-playing .eq-bar {
+            opacity: 1;
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+
+        .eq-bars.is-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+        .eq-bars.is-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; height: 22px; }
+        .eq-bars.is-playing .eq-bar:nth-child(4) { animation-delay: 0.1s; height: 18px; }
+        .eq-bars.is-playing .eq-bar:nth-child(5) { animation-delay: 0.25s; height: 24px; }
+        .eq-bars.is-playing .eq-bar:nth-child(6) { animation-delay: 0.05s; height: 16px; }
+        .eq-bars.is-playing .eq-bar:nth-child(7) { animation-delay: 0.2s; height: 12px; }
+        .eq-bars.is-playing .eq-bar:nth-child(8) { animation-delay: 0.35s; height: 20px; }
+
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
     </style>
 </head>
 <body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between py-8 px-4 sm:px-6 selection:bg-frost-400 selection:text-abyss-950">
@@ -176,6 +211,16 @@
 
             <!-- Player HTML5 Nativo Estilizado -->
             <div class="relative z-10 bg-abyss-950/90 p-3.5 sm:p-4 rounded-2xl border border-white/10 shadow-inner">
+                <div id="eq-bars" class="eq-bars" aria-hidden="true">
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+                 <span class="eq-bar"></span>
+             </div>
                 <audio id="radio-audio" controls preload="none" class="w-full">
                    <source id="radio-source" src="https://clinic-chester-incorporated-shops.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
                     Seu navegador não suporta o player de áudio.
@@ -317,6 +362,7 @@
         const radioAudio = document.getElementById('radio-audio');
         const radioSource = document.getElementById('radio-source');
         const streamStatusText = document.getElementById('stream-status-text');
+        const eqBars = document.getElementById('eq-bars');
 
         toggleUrlBtn.addEventListener('click', () => urlEditorBox.classList.toggle('hidden'));
 
@@ -331,14 +377,19 @@
             if (wasPlaying) radioAudio.play().catch(() => {});
         });
 
-        radioAudio.addEventListener('playing', () => {
+       radioAudio.addEventListener('playing', () => {
+            eqBars.classList.add('is-playing');
             streamStatusText.innerHTML = '<span class="text-frost-300 font-semibold">Transmitindo ao vivo</span>';
         });
-        radioAudio.addEventListener('pause', () => streamStatusText.textContent = 'Transmissão pausada');
+        radioAudio.addEventListener('pause', () => {
+            eqBars.classList.remove('is-playing');
+            streamStatusText.textContent = 'Transmissão pausada';
+        });
         radioAudio.addEventListener('waiting', () => {
             streamStatusText.innerHTML = '<span class="text-flame-400">Conectando ao servidor...</span>';
         });
         radioAudio.addEventListener('error', () => {
+            eqBars.classList.remove('is-playing');
             streamStatusText.innerHTML = '<span class="text-red-400">Servidor offline ou inacessível</span>';
         });
 
