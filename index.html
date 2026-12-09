@@ -46,6 +46,38 @@
     </script>
 
     <style>
+        .radio-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        .radio-col-main {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .radio-col-side {
+            min-width: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .radio-layout {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .radio-col-main {
+                flex: 1.45;
+            }
+            .radio-col-side {
+                flex: 0.95;
+            }
+        }
         /* Fundo Escuro Texturizado em Obsidiana */
         body {
             background-color: #040609;
