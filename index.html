@@ -150,35 +150,29 @@
             0%, 100% { transform: scaleY(0.35); }
             50% { transform: scaleY(1); }
         }
-        /* Banner superior Nordic Rock FM */
+  /* Banner superior Nordic Rock FM */
 .nordic-banner-wrapper {
   width: 100%;
-  max-width: 920px;
-  margin: 24px auto 20px auto;
-  padding: 0 16px;
-  box-sizing: border-box;
+  max-width: 1020px; /* Mesma largura exata do .radio-layout */
+  margin: 0 auto 24px auto;
 }
 
 .nordic-banner-img {
   width: 100%;
-  max-height: 280px;
-  object-fit: cover;
-  object-position: center;
+  height: auto; /* Mostra a imagem 100% inteira, sem cortar topo nem base */
   display: block;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  border-radius: 1.5rem; /* Mesmo arredondamento rounded-3xl dos cards */
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
 }
 
 @media (max-width: 600px) {
   .nordic-banner-wrapper {
-    margin: 16px auto 14px auto;
-    padding: 0 12px;
+    margin: 0 auto 16px auto;
   }
 
   .nordic-banner-img {
-    max-height: 170px;
-    border-radius: 12px;
+    border-radius: 1.25rem;
   }
 }
     </style>
