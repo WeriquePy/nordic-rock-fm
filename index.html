@@ -191,6 +191,131 @@ body {
     border-radius: 1.25rem;
   }
 }
+        /* === PLAYER ÉPICO NORDIC ROCK FM (TEMA METÁLICO + VERMELHO) === */
+.epic-player-box {
+    background: linear-gradient(165deg, rgba(24, 28, 35, 0.95) 0%, rgba(10, 12, 16, 0.98) 100%);
+    border: 1px solid rgba(203, 213, 225, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+/* Botão Play/Pause Redondo Metálico */
+.epic-play-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #2a303b, #0c0e12);
+    border: 2px solid #ef4444;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.15);
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.epic-play-btn:hover {
+    transform: scale(1.05);
+    border-color: #f87171;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6), inset 0 2px 8px rgba(255, 255, 255, 0.25);
+}
+
+.epic-play-btn.is-playing {
+    border-color: #ef4444;
+    box-shadow: 0 0 32px rgba(239, 68, 68, 0.75), inset 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Caixinhas das Runas (N-O-R-D-I-C) */
+.rune-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #1e232b 0%, #111419 100%);
+    border: 1px solid rgba(203, 213, 225, 0.18);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+}
+
+.epic-player-box.is-playing .rune-key {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.45);
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+/* Barra de Volume Metálica + Vermelha */
+.epic-volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ef4444 0%, #cbd5e1 100%);
+    outline: none;
+    cursor: pointer;
+}
+
+.epic-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 2px solid #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.epic-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Caixa da Onda Sonora (Waveform) */
+.epic-wave-box {
+    position: relative;
+    height: 44px;
+    border-radius: 12px;
+    background: #090b0e;
+    border: 1px solid rgba(203, 213, 225, 0.14);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 14px;
+    overflow: hidden;
+}
+
+.wave-dot {
+    width: 3px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+    transition: height 0.2s ease, background 0.2s ease;
+}
+
+.epic-wave-box.is-playing .wave-dot {
+    background: linear-gradient(to top, #dc2626, #cbd5e1);
+    animation: nordicWave 0.85s ease-in-out infinite;
+}
+
+.epic-wave-box.is-playing .wave-dot:nth-child(odd) { animation-delay: 0.15s; }
+.epic-wave-box.is-playing .wave-dot:nth-child(3n) { animation-delay: 0.3s; }
+.epic-wave-box.is-playing .wave-dot:nth-child(4n) { animation-delay: 0.45s; }
+
+@keyframes nordicWave {
+    0%, 100% { height: 5px; opacity: 0.45; }
+    50% { height: 26px; opacity: 1; }
+}
     </style>
 </head>
 <body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between py-8 px-4 sm:px-6 selection:bg-frost-400 selection:text-abyss-950">
@@ -256,18 +381,73 @@ body {
                 </div>
             </div>
 
-            <!-- Player HTML5 Nativo Estilizado -->
-            <div class="relative z-10 bg-abyss-950/90 p-3.5 sm:p-4 rounded-2xl border border-white/10 shadow-inner">
-                <div id="eq-bars" class="eq-bars" aria-hidden="true">
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-                 <span class="eq-bar"></span>
-             </div>
+            <!-- Player Customizado Épico Nordic -->
+            <div id="epic-player-box" class="epic-player-box relative z-10 p-4 sm:p-5 rounded-2xl">
+                <!-- Tag de áudio oculta que toca o stream real -->
+                <audio id="radio-audio" preload="none" class="hidden">
+                    <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
+                </audio>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                    
+                    <!-- Lado Esquerdo: Botão Play Redondo + Título + 6 Runas -->
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <button type="button" id="epic-play-btn" aria-label="Tocar ou pausar rádio" class="epic-play-btn">
+                            <i id="epic-play-icon" class="fa-solid fa-play text-2xl ml-1 text-slate-100"></i>
+                        </button>
+
+                        <div>
+                            <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
+                                Transmissão Ao Vivo
+                            </h2>
+                            <!-- 6 Runas N-O-R-D-I-C -->
+                            <div class="flex items-center gap-1.5 mt-1.5" aria-hidden="true">
+                                <span class="rune-key">ᚾ</span>
+                                <span class="rune-key">ᛟ</span>
+                                <span class="rune-key">ᚱ</span>
+                                <span class="rune-key">ᛞ</span>
+                                <span class="rune-key">ᛁ</span>
+                                <span class="rune-key">ᚲ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: Barra de Volume + Onda Sonora com Status -->
+                    <div class="flex-1 w-full flex flex-col gap-3">
+                        <!-- Controle de Volume -->
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="epic-volume" min="0" max="1" step="0.01" value="1" aria-label="Volume" class="epic-volume-slider">
+                            <button type="button" id="epic-mute-btn" aria-label="Silenciar" class="text-slate-300 hover:text-red-400 transition-colors">
+                                <i id="epic-volume-icon" class="fa-solid fa-volume-high text-base"></i>
+                            </button>
+                        </div>
+
+                        <!-- Caixa da Onda Sonora + Texto Central -->
+                        <div id="epic-wave-box" class="epic-wave-box">
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+
+                            <span id="stream-status-text" class="absolute inset-0 flex items-center justify-center font-rock text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-slate-200 pointer-events-none drop-shadow-[0_1px_4px_rgba(0,0,0,1)]">
+                                Clique no play para iniciar a transmissão
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Rodapé discreto de qualidade -->
+                <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-tower-broadcast text-red-400"></i>
+                        <span>Frequência Nórdica • 24h</span>
+                    </span>
+                    <span class="font-mono text-slate-400">128kbps MP3</span>
+                </div>
+            </div>
                 <audio id="radio-audio" controls preload="none" class="w-full">
                    <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
                     Seu navegador não suporta o player de áudio.
@@ -409,9 +589,43 @@ body {
         const radioAudio = document.getElementById('radio-audio');
         const radioSource = document.getElementById('radio-source');
         const streamStatusText = document.getElementById('stream-status-text');
-        const eqBars = document.getElementById('eq-bars');
+        const epicPlayerBox = document.getElementById('epic-player-box');
+        const epicPlayBtn = document.getElementById('epic-play-btn');
+        const epicPlayIcon = document.getElementById('epic-play-icon');
+        const epicVolume = document.getElementById('epic-volume');
+        const epicMuteBtn = document.getElementById('epic-mute-btn');
+        const epicVolumeIcon = document.getElementById('epic-volume-icon');
+        const epicWaveBox = document.getElementById('epic-wave-box');
 
         toggleUrlBtn.addEventListener('click', () => urlEditorBox.classList.toggle('hidden'));
+
+        // Botão Play / Pause customizado
+        epicPlayBtn.addEventListener('click', () => {
+            if (radioAudio.paused) {
+                radioAudio.play().catch(() => {
+                    streamStatusText.innerHTML = '<span class="text-red-400">Erro ao iniciar transmissão</span>';
+                });
+            } else {
+                radioAudio.pause();
+            }
+        });
+
+        // Controle de Volume
+        epicVolume.addEventListener('input', (e) => {
+            radioAudio.volume = e.target.value;
+            radioAudio.muted = false;
+            epicVolumeIcon.className = radioAudio.volume == 0
+                ? 'fa-solid fa-volume-xmark text-base text-red-400'
+                : 'fa-solid fa-volume-high text-base';
+        });
+
+        // Botão Mute
+        epicMuteBtn.addEventListener('click', () => {
+            radioAudio.muted = !radioAudio.muted;
+            epicVolumeIcon.className = radioAudio.muted
+                ? 'fa-solid fa-volume-xmark text-base text-red-400'
+                : 'fa-solid fa-volume-high text-base';
+        });
 
         saveUrlBtn.addEventListener('click', () => {
             const newUrl = streamUrlInput.value.trim();
@@ -424,22 +638,33 @@ body {
             if (wasPlaying) radioAudio.play().catch(() => {});
         });
 
-       radioAudio.addEventListener('playing', () => {
-            eqBars.classList.add('is-playing');
-            streamStatusText.innerHTML = '<span class="text-frost-300 font-semibold">Transmitindo ao vivo</span>';
-        });
-        radioAudio.addEventListener('pause', () => {
-            eqBars.classList.remove('is-playing');
-            streamStatusText.textContent = 'Transmissão pausada';
-        });
-        radioAudio.addEventListener('waiting', () => {
-            streamStatusText.innerHTML = '<span class="text-flame-400">Conectando ao servidor...</span>';
-        });
-        radioAudio.addEventListener('error', () => {
-            eqBars.classList.remove('is-playing');
-            streamStatusText.innerHTML = '<span class="text-red-400">Servidor offline ou inacessível</span>';
+        radioAudio.addEventListener('playing', () => {
+            epicPlayerBox.classList.add('is-playing');
+            epicPlayBtn.classList.add('is-playing');
+            epicWaveBox.classList.add('is-playing');
+            epicPlayIcon.className = 'fa-solid fa-pause text-2xl text-red-400';
+            streamStatusText.innerHTML = '<span class="text-white">Transmitindo ao vivo</span>';
         });
 
+        radioAudio.addEventListener('pause', () => {
+            epicPlayerBox.classList.remove('is-playing');
+            epicPlayBtn.classList.remove('is-playing');
+            epicWaveBox.classList.remove('is-playing');
+            epicPlayIcon.className = 'fa-solid fa-play text-2xl ml-1 text-slate-100';
+            streamStatusText.textContent = 'Transmissão pausada';
+        });
+
+        radioAudio.addEventListener('waiting', () => {
+            streamStatusText.innerHTML = '<span class="text-red-400">Conectando ao servidor...</span>';
+        });
+
+        radioAudio.addEventListener('error', () => {
+            epicPlayerBox.classList.remove('is-playing');
+            epicPlayBtn.classList.remove('is-playing');
+            epicWaveBox.classList.remove('is-playing');
+            epicPlayIcon.className = 'fa-solid fa-play text-2xl ml-1 text-slate-100';
+            streamStatusText.innerHTML = '<span class="text-red-400">Servidor offline ou inacessível</span>';
+        });
         // 2. Chat Ao Vivo em Tempo Real (Firebase)
         const commentForm = document.getElementById('comment-form');
         const commentsFeed = document.getElementById('comments-feed');
