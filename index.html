@@ -69,19 +69,6 @@
             max-width: 390px;
             width: 100%;
         }
-
-        @media (min-width: 1024px) {
-            .radio-layout {
-                flex-direction: row;
-                align-items: flex-start;
-            }
-            .radio-col-main {
-                flex: 1.45;
-            }
-            .radio-col-side {
-                flex: 0.95;
-            }
-        }
         /* Fundo Escuro Texturizado em Obsidiana */
         /* Fundo em Aço Escovado Grafite (Estilo Escudo Nordic) */
 /* Fundo Metal Forjado / Cimento Queimado Escuro */
@@ -385,7 +372,7 @@ body {
                     </div>
                 </div>
 
-                <!-- Player Customizado Épico Nordic (Sem o player antigo duplicado) -->
+                <!-- Player Customizado Épico Nordic -->
                 <div id="epic-player-box" class="epic-player-box relative z-10 p-4 sm:p-5 rounded-2xl">
                     <audio id="radio-audio" preload="none" class="hidden">
                         <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
@@ -492,41 +479,37 @@ body {
 
         </div>
 
-        <!-- Coluna Lateral: PIX -->
         <!-- ================================================================= -->
-            <!-- 3. APOIE A RÁDIO (PIX DISCRETO NO CANTO INFERIOR ESQUERDO)        -->
-            <!-- ================================================================= -->
-            <section aria-label="Apoie a Rádio" class="pix-discrete-card rock-panel rounded-2xl p-3.5 sm:p-4">
-                <div class="flex items-center gap-3.5">
-                    <!-- QR Code Pequeno -->
-                    <div class="bg-abyss-950 border border-white/10 p-1.5 rounded-xl w-16 h-16 shrink-0 overflow-hidden">
-                        <img src="pix-qrcode.png" alt="QR Code PIX" class="w-full h-full object-contain">
-                    </div>
-
-                    <!-- Texto e Chave PIX Compacta -->
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <h2 class="font-rock text-xs font-bold uppercase tracking-wider text-slate-200">
-                                Apoie a Rádio (PIX)
-                            </h2>
-                            <button type="button" id="copy-pix-btn" class="text-[11px] font-rock uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/5 hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-white/10 transition-colors shrink-0">
-                                <i class="fa-regular fa-copy mr-1"></i>Copiar
-                            </button>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-0.5 mb-1.5">
-                            Ajude a manter a frequência no ar 🤘
-                        </p>
-                        <p id="pix-key-text" class="text-[11px] font-mono text-slate-300 truncate bg-abyss-950/90 px-2.5 py-1 rounded-lg border border-white/10">
-                            a3e55812-a574-4591-a52a-d21ee375dafe
-                        </p>
-                    </div>
+        <!-- 3. APOIE A RÁDIO (PIX DISCRETO NO CANTO INFERIOR ESQUERDO)        -->
+        <!-- ================================================================= -->
+        <section aria-label="Apoie a Rádio" class="pix-discrete-card rock-panel rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+                <!-- QR Code Pequeno -->
+                <div class="bg-abyss-950 border border-white/10 p-1.5 rounded-xl w-16 h-16 shrink-0 overflow-hidden">
+                    <img src="pix-qrcode.png" alt="QR Code PIX" class="w-full h-full object-contain">
                 </div>
-            </section>
 
-        </div>
-    </main>
-    </main>
+                <!-- Texto e Chave PIX Compacta -->
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-rock text-xs font-bold uppercase tracking-wider text-slate-200">
+                            Apoie a Rádio (PIX)
+                        </h2>
+                        <button type="button" id="copy-pix-btn" class="text-[11px] font-rock uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/5 hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-white/10 transition-colors shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i>Copiar
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-0.5 mb-1.5">
+                        Ajude a manter a frequência no ar 🤘
+                    </p>
+                    <p id="pix-key-text" class="text-[11px] font-mono text-slate-300 truncate bg-abyss-950/90 px-2.5 py-1 rounded-lg border border-white/10">
+                        a3e55812-a574-4591-a52a-d21ee375dafe
+                    </p>
+                </div>
+            </div>
+        </section>
 
+    </main>
     <!-- Rodapé Minimalista -->
     <footer class="text-center text-xs text-slate-500 mt-8">
         <p class="font-display tracking-widest text-slate-400">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ • NORDIC ROCK FM</p>
