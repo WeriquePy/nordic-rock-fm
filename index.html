@@ -150,10 +150,47 @@
             0%, 100% { transform: scaleY(0.35); }
             50% { transform: scaleY(1); }
         }
+        /* Banner superior Nordic Rock FM */
+.nordic-banner-wrapper {
+  width: 100%;
+  max-width: 920px;
+  margin: 24px auto 20px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.nordic-banner-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 600px) {
+  .nordic-banner-wrapper {
+    margin: 16px auto 14px auto;
+    padding: 0 12px;
+  }
+
+  .nordic-banner-img {
+    max-height: 170px;
+    border-radius: 12px;
+  }
+}
     </style>
 </head>
 <body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between py-8 px-4 sm:px-6 selection:bg-frost-400 selection:text-abyss-950">
-
+<header class="nordic-banner-wrapper">
+  <img 
+    src="banner-nordic.jpg" 
+    alt="Nordic Rock FM - O Espírito do Rock & do Norte ao Vivo" 
+    class="nordic-banner-img"
+  >
+</header>
     <!-- Container Central Único -->
     <main class="radio-layout my-auto">
         <div class="radio-col-main">
