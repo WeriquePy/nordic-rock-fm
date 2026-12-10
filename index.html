@@ -80,22 +80,19 @@
         }
         /* Fundo Escuro Texturizado em Obsidiana */
         /* Fundo em Aço Escovado Grafite (Estilo Escudo Nordic) */
+/* Fundo Metal Forjado / Cimento Queimado Escuro */
 body {
-    background-color: #1c1f24;
+    background-color: #16181d;
     background-image:
-        /* Brilhos metálicos diagonais */
-        radial-gradient(circle at 25% 15%, rgba(226, 232, 240, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 80% 75%, rgba(148, 163, 184, 0.10) 0%, transparent 50%),
-        /* Textura sutil de aço escovado */
-        repeating-linear-gradient(
-            115deg,
-            rgba(255, 255, 255, 0.018) 0px,
-            rgba(255, 255, 255, 0.018) 1px,
-            transparent 1px,
-            transparent 4px
-        ),
-        /* Base degradê grafite metálico */
-        linear-gradient(135deg, #272b33 0%, #15181d 48%, #22262e 78%, #111317 100%);
+        /* Granulação irregular e manchas orgânicas (efeito metal forjado / cimento queimado) */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metalNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23metalNoise)'/%3E%3C/svg%3E"),
+        /* Riscos e micro-ranhuras finas no metal */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='scratches'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.015 0.18' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23scratches)'/%3E%3C/svg%3E"),
+        /* Pontos de luz metálica e sombras nas bordas */
+        radial-gradient(circle at 22% 18%, rgba(226, 232, 240, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(148, 163, 184, 0.10) 0%, transparent 50%),
+        linear-gradient(135deg, #242830 0%, #111318 50%, #1d2027 80%, #0c0e12 100%);
+    background-size: 400px 400px, 300px 300px, cover, cover, cover;
     background-attachment: fixed;
 }
 
