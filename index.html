@@ -330,225 +330,165 @@ body {
     <main class="radio-layout my-auto">
         <div class="radio-col-main">
 
-        <!-- ================================================================= -->
-        <!-- 1. PLAYER DA TRANSMISSÃO AO VIVO                                  -->
-        <!-- ================================================================= -->
-        <section aria-label="Player Ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-            
-            <!-- Brilho Superior Sutil -->
-            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-frost-400/20 blur-3xl rounded-full"></div>
+            <!-- ================================================================= -->
+            <!-- 1. PLAYER DA TRANSMISSÃO AO VIVO                                  -->
+            <!-- ================================================================= -->
+            <section aria-label="Player Ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                
+                <!-- Brilho Superior Sutil -->
+                <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-red-500/10 blur-3xl rounded-full"></div>
 
-            <!-- Cabeçalho do Player: Badge AO VIVO + Botão Editar Stream -->
-            <div class="relative z-10 flex items-center justify-between gap-3 mb-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-rock font-bold tracking-widest uppercase">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                    </span>
-                    <span>AO VIVO</span>
-                </div>
+                <!-- Cabeçalho do Player: Badge AO VIVO + Botão Editar Stream -->
+                <div class="relative z-10 flex items-center justify-between gap-3 mb-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-rock font-bold tracking-widest uppercase">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                        </span>
+                        <span>AO VIVO</span>
+                    </div>
 
-                <!-- Botão Discreto para Alterar URL do Stream -->
-                <button type="button" id="toggle-url-btn" class="text-xs text-slate-400 hover:text-frost-300 transition-colors flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-abyss-950/70 border border-white/10">
-                    <i class="fa-solid fa-gear text-frost-400"></i>
-                    <span>Stream URL</span>
-                </button>
-            </div>
-
-            <!-- Identidade Visual da Rádio -->
-            <div class="relative z-10 text-center mb-6">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-abyss-950 border border-frost-400/40 shadow-[0_0_25px_rgba(56,189,248,0.2)] mb-3">
-                    <span class="font-display text-3xl font-black text-frost-400">ᛏ</span>
-                </div>
-                <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
-                    NORDIC <span class="text-frost-400">ROCK</span> FM
-                </h1>
-                <p class="font-rock text-xs sm:text-sm uppercase tracking-[0.22em] text-flame-400 mt-1.5 font-medium">
-                    O espírito do Rock &amp; do Norte ao vivo
-                </p>
-            </div>
-
-            <!-- Painel Oculto para Trocar URL do Stream MP3 -->
-            <div id="url-editor-box" class="hidden relative z-10 mb-5 p-3.5 rounded-2xl bg-abyss-950/90 border border-frost-400/30">
-                <label for="stream-url-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                    Endereço do Stream (MP3 / Icecast / Shoutcast)
-                </label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="stream-url-input" value="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" class="flex-1 px-3 py-2 rounded-xl bg-abyss-900 border border-white/10 text-xs font-mono text-frost-300 focus:outline-none focus:border-frost-400">
-                    <button type="button" id="save-url-btn" class="px-4 py-2 rounded-xl bg-frost-500 hover:bg-frost-400 text-abyss-950 font-rock font-bold text-xs uppercase tracking-wider transition-colors">
-                        Aplicar
+                    <!-- Botão Discreto para Alterar URL do Stream -->
+                    <button type="button" id="toggle-url-btn" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-abyss-950/70 border border-white/10">
+                        <i class="fa-solid fa-gear text-red-400"></i>
+                        <span>Stream URL</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Player Customizado Épico Nordic -->
-            <div id="epic-player-box" class="epic-player-box relative z-10 p-4 sm:p-5 rounded-2xl">
-                <!-- Tag de áudio oculta que toca o stream real -->
-                <audio id="radio-audio" preload="none" class="hidden">
-                    <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
-                </audio>
+                <!-- Identidade Visual da Rádio -->
+                <div class="relative z-10 text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-abyss-950 border border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.2)] mb-3">
+                        <span class="font-display text-3xl font-black text-red-400">ᛏ</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
+                        NORDIC <span class="text-red-500">ROCK</span> FM
+                    </h1>
+                    <p class="font-rock text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-300 mt-1.5 font-medium">
+                        O espírito do Rock &amp; do Norte ao vivo
+                    </p>
+                </div>
 
-                <div class="flex flex-col md:flex-row items-center justify-between gap-5">
-                    
-                    <!-- Lado Esquerdo: Botão Play Redondo + Título + 6 Runas -->
-                    <div class="flex items-center gap-4 w-full md:w-auto">
-                        <button type="button" id="epic-play-btn" aria-label="Tocar ou pausar rádio" class="epic-play-btn">
-                            <i id="epic-play-icon" class="fa-solid fa-play text-2xl ml-1 text-slate-100"></i>
+                <!-- Painel Oculto para Trocar URL do Stream MP3 -->
+                <div id="url-editor-box" class="hidden relative z-10 mb-5 p-3.5 rounded-2xl bg-abyss-950/90 border border-red-500/30">
+                    <label for="stream-url-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        Endereço do Stream (MP3 / Icecast / Shoutcast)
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="stream-url-input" value="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" class="flex-1 px-3 py-2 rounded-xl bg-abyss-900 border border-white/10 text-xs font-mono text-slate-200 focus:outline-none focus:border-red-400">
+                        <button type="button" id="save-url-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-rock font-bold text-xs uppercase tracking-wider transition-colors">
+                            Aplicar
                         </button>
+                    </div>
+                </div>
 
-                        <div>
-                            <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
-                                Transmissão Ao Vivo
-                            </h2>
-                            <!-- 6 Runas N-O-R-D-I-C -->
-                            <div class="flex items-center gap-1.5 mt-1.5" aria-hidden="true">
-                                <span class="rune-key">ᚾ</span>
-                                <span class="rune-key">ᛟ</span>
-                                <span class="rune-key">ᚱ</span>
-                                <span class="rune-key">ᛞ</span>
-                                <span class="rune-key">ᛁ</span>
-                                <span class="rune-key">ᚲ</span>
+                <!-- Player Customizado Épico Nordic (Sem o player antigo duplicado) -->
+                <div id="epic-player-box" class="epic-player-box relative z-10 p-4 sm:p-5 rounded-2xl">
+                    <audio id="radio-audio" preload="none" class="hidden">
+                        <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
+                    </audio>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+                        <!-- Lado Esquerdo: Botão Play Redondo + Título + 6 Runas -->
+                        <div class="flex items-center gap-4 w-full sm:w-auto shrink-0">
+                            <button type="button" id="epic-play-btn" aria-label="Tocar ou pausar rádio" class="epic-play-btn">
+                                <i id="epic-play-icon" class="fa-solid fa-play text-2xl ml-1 text-slate-100"></i>
+                            </button>
+
+                            <div>
+                                <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
+                                    Transmissão Ao Vivo
+                                </h2>
+                                <div class="flex items-center gap-1.5 mt-1.5" aria-hidden="true">
+                                    <span class="rune-key">ᚾ</span>
+                                    <span class="rune-key">ᛟ</span>
+                                    <span class="rune-key">ᚱ</span>
+                                    <span class="rune-key">ᛞ</span>
+                                    <span class="rune-key">ᛁ</span>
+                                    <span class="rune-key">ᚲ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado Direito: Barra de Volume + Onda Sonora com Status -->
+                        <div class="flex-1 w-full flex flex-col gap-3 min-w-0">
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="epic-volume" min="0" max="1" step="0.01" value="1" aria-label="Volume" class="epic-volume-slider">
+                                <button type="button" id="epic-mute-btn" aria-label="Silenciar" class="text-slate-300 hover:text-red-400 transition-colors shrink-0">
+                                    <i id="epic-volume-icon" class="fa-solid fa-volume-high text-base"></i>
+                                </button>
+                            </div>
+
+                            <div id="epic-wave-box" class="epic-wave-box">
+                                <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                                <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                                <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                                <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+                                <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
+
+                                <span id="stream-status-text" class="absolute inset-0 flex items-center justify-center font-rock text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-slate-200 pointer-events-none px-2 text-center drop-shadow-[0_1px_4px_rgba(0,0,0,1)]">
+                                    Clique no play para iniciar
+                                </span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Lado Direito: Barra de Volume + Onda Sonora com Status -->
-                    <div class="flex-1 w-full flex flex-col gap-3">
-                        <!-- Controle de Volume -->
-                        <div class="flex items-center gap-3">
-                            <input type="range" id="epic-volume" min="0" max="1" step="0.01" value="1" aria-label="Volume" class="epic-volume-slider">
-                            <button type="button" id="epic-mute-btn" aria-label="Silenciar" class="text-slate-300 hover:text-red-400 transition-colors">
-                                <i id="epic-volume-icon" class="fa-solid fa-volume-high text-base"></i>
-                            </button>
-                        </div>
-
-                        <!-- Caixa da Onda Sonora + Texto Central -->
-                        <div id="epic-wave-box" class="epic-wave-box">
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-                            <span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span><span class="wave-dot"></span>
-
-                            <span id="stream-status-text" class="absolute inset-0 flex items-center justify-center font-rock text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-slate-200 pointer-events-none drop-shadow-[0_1px_4px_rgba(0,0,0,1)]">
-                                Clique no play para iniciar a transmissão
-                            </span>
-                        </div>
+                    <!-- Rodapé discreto de qualidade -->
+                    <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 px-1">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-tower-broadcast text-red-400"></i>
+                            <span>Frequência Nórdica • 24h</span>
+                        </span>
+                        <span class="font-mono text-slate-400">128kbps MP3</span>
                     </div>
-
                 </div>
+            </section>
 
-                <!-- Rodapé discreto de qualidade -->
-                <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 px-1">
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-tower-broadcast text-red-400"></i>
-                        <span>Frequência Nórdica • 24h</span>
+            <!-- ================================================================= -->
+            <!-- 2. MURAL DE COMENTÁRIOS & PEDIDOS AO VIVO                         -->
+            <!-- ================================================================= -->
+            <section aria-label="Mural ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-fire text-red-500 text-lg"></i>
+                        <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
+                            Mural &amp; Pedidos Ao Vivo
+                        </h2>
+                    </div>
+                    <span id="comment-count" class="text-xs font-mono text-slate-200 bg-white/5 border border-white/15 px-2.5 py-0.5 rounded-full">
+                        0 recados
                     </span>
-                    <span class="font-mono text-slate-400">128kbps MP3</span>
-                </div>
-            </div>
-                <audio id="radio-audio" controls preload="none" class="w-full">
-                   <source id="radio-source" src="https://cube-shipped-harris-badge.trycloudflare.com/nordicfm.mp3" type="audio/mpeg">
-                    Seu navegador não suporta o player de áudio.
-                </audio>
-                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400 px-1">
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-tower-broadcast text-frost-400"></i>
-                        <span id="stream-status-text">Pronto para transmitir</span>
-                    </span>
-                    <span class="font-mono text-slate-500">128kbps MP3</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- 2. MURAL DE COMENTÁRIOS & PEDIDOS AO VIVO                         -->
-        <!-- ================================================================= -->
-        <section aria-label="Mural ao Vivo" class="rock-panel rounded-3xl p-6 sm:p-8">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-fire text-flame-500 text-lg"></i>
-                    <h2 class="font-rock text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
-                        Mural &amp; Pedidos Ao Vivo
-                    </h2>
-                </div>
-                <span id="comment-count" class="text-xs font-mono text-frost-300 bg-frost-500/10 border border-frost-400/25 px-2.5 py-0.5 rounded-full">
-                    3 recados
-                </span>
-            </div>
-
-            <!-- Formulário de Novo Comentário / Pedido -->
-            <form id="comment-form" class="space-y-3 mb-6">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="user-name" class="sr-only">Seu Nome</label>
-                        <input type="text" id="user-name" required maxlength="40" placeholder="Seu nome (ex: Ragnar)" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
-                    </div>
-                    <div>
-                        <label for="user-city" class="sr-only">Cidade / Reino</label>
-                        <input type="text" id="user-city" required maxlength="40" placeholder="Cidade / Estado" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
-                    </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <label for="user-message" class="sr-only">Seu pedido ou comentário</label>
-                    <input type="text" id="user-message" required maxlength="180" placeholder="Deixe seu comentário ou peça uma música..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-frost-400 transition-colors">
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-flame-500 to-amber-500 hover:brightness-110 active:scale-[0.98] text-abyss-950 font-rock font-bold text-sm uppercase tracking-wider transition-all shrink-0 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(249,115,22,0.25)]">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Enviar</span>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Feed de Comentários em Tempo Real -->
-            <div id="comments-feed" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
-                
-                <!-- Comentário 1 -->
-                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <div class="flex items-center gap-2">
-                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-400">Rodrigo M.</span>
-                            <span class="text-xs text-slate-500">• São Paulo, SP</span>
+                <!-- Formulário de Novo Comentário / Pedido -->
+                <form id="comment-form" class="space-y-3 mb-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="user-name" class="sr-only">Seu Nome</label>
+                            <input type="text" id="user-name" required maxlength="40" placeholder="Seu nome (ex: Ragnar)" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-400 transition-colors">
                         </div>
-                        <span class="text-[11px] text-slate-500">há 3 min</span>
-                    </div>
-                    <p class="text-sm text-slate-200 leading-relaxed">
-                        Som pesado demais! Manda <strong class="text-flame-400">Amon Amarth — Twilight of the Thunder God</strong> aí na sequência! 🤘
-                    </p>
-                </article>
-
-                <!-- Comentário 2 -->
-                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <div class="flex items-center gap-2">
-                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-400">Camila Valkyrie</span>
-                            <span class="text-xs text-slate-500">• Curitiba, PR</span>
+                        <div>
+                            <label for="user-city" class="sr-only">Cidade / Reino</label>
+                            <input type="text" id="user-city" required maxlength="40" placeholder="Cidade / Estado" class="w-full px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-400 transition-colors">
                         </div>
-                        <span class="text-[11px] text-slate-500">há 9 min</span>
                     </div>
-                    <p class="text-sm text-slate-200 leading-relaxed">
-                        Ligada na Nordic Rock FM aqui no trabalho. Toca um clássico do <strong class="text-frost-300">Ghost</strong> ou <strong class="text-frost-300">Sabaton</strong>! ❄️🔥
-                    </p>
-                </article>
 
-                <!-- Comentário 3 -->
-                <article class="p-4 rounded-2xl bg-abyss-950/85 border border-white/[0.07]">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <div class="flex items-center gap-2">
-                            <span class="font-rock font-bold text-sm uppercase tracking-wide text-flame-400">Henrik Eriksson</span>
-                            <span class="text-xs text-slate-500">• Florianópolis, SC</span>
-                        </div>
-                        <span class="text-[11px] text-slate-500">há 18 min</span>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <label for="user-message" class="sr-only">Seu pedido ou comentário</label>
+                        <input type="text" id="user-message" required maxlength="180" placeholder="Deixe seu comentário ou peça uma música..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-abyss-950 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-red-400 transition-colors">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-[0.98] text-white font-rock font-bold text-sm uppercase tracking-wider transition-all shrink-0 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(239,68,68,0.25)]">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Enviar</span>
+                        </button>
                     </div>
-                    <p class="text-sm text-slate-200 leading-relaxed">
-                        Qualidade de áudio impecável! Um brinde a todos os irmãos do Rock. Skål! 🍻
-                    </p>
-                </article>
+                </form>
 
-            </div>
-        </section>
+                <!-- Feed de Comentários em Tempo Real (preenchido pelo Firebase) -->
+                <div id="comments-feed" class="space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
+            </section>
+
         </div>
+
+        <!-- Coluna Lateral: PIX -->
         <aside class="radio-col-side rock-panel rounded-3xl p-6 sm:p-7 text-center">
             <h2 class="font-rock text-lg uppercase text-white mb-3">Apoie a Rádio (PIX)</h2>
             <div class="bg-abyss-950 border border-white/10 p-2 rounded-2xl w-48 h-48 mx-auto mb-3 overflow-hidden">
@@ -557,7 +497,7 @@ body {
             <p class="text-xs text-slate-300 mb-3">
                 Ajude a manter a rádio on! 🤘
             </p>
-            <p class="text-xs font-mono text-frost-300 break-all bg-abyss-950 p-2.5 rounded-xl border border-white/10">
+            <p class="text-xs font-mono text-slate-200 break-all bg-abyss-950 p-2.5 rounded-xl border border-white/10">
                 a3e55812-a574-4591-a52a-d21ee375dafe
             </p>
         </aside>
