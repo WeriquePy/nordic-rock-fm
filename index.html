@@ -654,14 +654,14 @@ body {
             if (!data) return;
 
             const newArticle = document.createElement('article');
-            newArticle.className = 'p-4 rounded-2xl bg-abyss-950/85 border border-frost-400/25 transition-all';
+            newArticle.className = 'p-4 rounded-2xl bg-abyss-950/85 border border-white/15 transition-all';
             newArticle.innerHTML = `
                 <div class="flex items-center justify-between gap-2 mb-1">
                     <div class="flex items-center gap-2">
-                        <span class="font-rock font-bold text-sm uppercase tracking-wide text-frost-300">${escapeHTML(data.name)}</span>
+                        <span class="font-rock font-bold text-sm uppercase tracking-wide text-slate-200">${escapeHTML(data.name)}</span>
                         <span class="text-xs text-slate-400">• ${escapeHTML(data.city)}</span>
                     </div>
-                    <span class="text-[11px] font-semibold text-flame-400">${formatarHora(data.timestamp)}</span>
+                    <span class="text-[11px] font-semibold text-red-400">${formatarHora(data.timestamp)}</span>
                 </div>
                 <p class="text-sm text-white leading-relaxed">${escapeHTML(data.message)}</p>
             `;
