@@ -79,20 +79,42 @@
             }
         }
         /* Fundo Escuro Texturizado em Obsidiana */
-        body {
-            background-color: #040609;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L30 60 M15 15 L30 30 L45 15' fill='none' stroke='%23ffffff' stroke-opacity='0.02' stroke-width='1'/%3E%3C/svg%3E");
-        }
+        /* Fundo em Aço Escovado Grafite (Estilo Escudo Nordic) */
+body {
+    background-color: #1c1f24;
+    background-image:
+        /* Brilhos metálicos diagonais */
+        radial-gradient(circle at 25% 15%, rgba(226, 232, 240, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 80% 75%, rgba(148, 163, 184, 0.10) 0%, transparent 50%),
+        /* Textura sutil de aço escovado */
+        repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        /* Base degradê grafite metálico */
+        linear-gradient(135deg, #272b33 0%, #15181d 48%, #22262e 78%, #111317 100%);
+    background-attachment: fixed;
+}
 
-        /* Painel Metálico Escuro */
-        .rock-panel {
-            background: linear-gradient(165deg, rgba(15, 22, 34, 0.94) 0%, rgba(7, 10, 16, 0.98) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-        }
+        /* Painel em Ferro Escovado Escuro com Borda Prateada */
+.rock-panel {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(165deg, rgba(32, 36, 44, 0.94) 0%, rgba(14, 16, 21, 0.97) 100%);
+    border: 1px solid rgba(203, 213, 225, 0.24);
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
 
         /* Estilização do Player de Áudio Nativo no Modo Escuro */
         audio {
@@ -162,7 +184,7 @@
   height: auto; /* Mostra a imagem 100% inteira, sem cortar topo nem base */
   display: block;
   border-radius: 1.5rem; /* Mesmo arredondamento rounded-3xl dos cards */
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(203, 213, 225, 0.24);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
 }
 
