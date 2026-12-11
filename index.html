@@ -347,6 +347,48 @@ body {
                 margin-bottom: 0;
             }
         }
+        /* Container da faixa de runas acima do título */
+.rune-marquee-box {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 14px auto;
+    overflow: hidden;
+    position: relative;
+    padding: 8px 0;
+    border-radius: 12px;
+    background: rgba(10, 10, 14, 0.75);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.25);
+    /* Suaviza as bordas esquerda e direita */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Trilho duplicado para o loop nunca ter buraco */
+.rune-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLeftToRight 14s linear infinite;
+}
+
+.rune-marquee-track span {
+    font-size: 1.35rem;
+    letter-spacing: 0.55rem;
+    padding-right: 0.55rem;
+    color: #f87171;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+    white-space: nowrap;
+}
+
+/* Animação da esquerda para a direita */
+@keyframes scrollLeftToRight {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
     </style>
 </head>
 <body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between py-8 px-4 sm:px-6 selection:bg-frost-400 selection:text-abyss-950">
@@ -403,9 +445,21 @@ body {
 
                 <!-- Identidade Visual da Rádio -->
                 <div class="relative z-10 text-center mb-6">
-                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-abyss-950 border border-red-500/40 shadow-[0_0_25px_rgba(239,68,68,0.2)] mb-3">
-                        <span class="font-display text-3xl font-black text-red-400">ᛏ</span>
-                    </div>
+                   <!-- Identidade Visual da Rádio -->
+<div class="relative z-10 text-center mb-6">
+    <div class="rune-marquee-box" aria-hidden="true">
+        <div class="rune-marquee-track">
+            <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+            <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+        </div>
+    </div>
+    <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
+        NORDIC <span class="text-red-500">ROCK</span> FM
+    </h1>
+    <p class="font-rock text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-300 mt-1.5 font-medium">
+        O espírito do Rock &amp; do Norte ao vivo
+    </p>
+</div>
                     <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
                         NORDIC <span class="text-red-500">ROCK</span> FM
                     </h1>
