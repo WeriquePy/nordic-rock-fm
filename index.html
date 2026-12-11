@@ -348,27 +348,27 @@ body {
             }
         }
         /* Container da faixa de runas acima do título */
+/* Container da faixa de runas de ponta a ponta alinhado com o player */
 .rune-marquee-box {
     width: 100%;
-    max-width: 340px;
-    margin: 0 auto 14px auto;
+    max-width: 100%;
+    margin: 0 0 18px 0;
     overflow: hidden;
     position: relative;
-    padding: 8px 0;
-    border-radius: 12px;
+    padding: 10px 0;
+    border-radius: 14px;
     background: rgba(10, 10, 14, 0.75);
     border: 1px solid rgba(239, 68, 68, 0.35);
     box-shadow: 0 0 22px rgba(239, 68, 68, 0.25);
-    /* Suaviza as bordas esquerda e direita */
-    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 /* Trilho duplicado para o loop nunca ter buraco */
 .rune-marquee-track {
     display: flex;
     width: max-content;
-    animation: scrollLeftToRight 14s linear infinite;
+    animation: scrollLeftToRight 20s linear infinite;
 }
 
 .rune-marquee-track span {
@@ -448,10 +448,12 @@ body {
                    <!-- Identidade Visual da Rádio -->
 <div class="relative z-10 text-center mb-6">
     <div class="rune-marquee-box" aria-hidden="true">
-        <div class="rune-marquee-track">
-            <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
-            <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
-        </div>
+    <div class="rune-marquee-track">
+        <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+        <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+        <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+        <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</span>
+    </div>
     </div>
     <h1 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-white">
         NORDIC <span class="text-red-500">ROCK</span> FM
