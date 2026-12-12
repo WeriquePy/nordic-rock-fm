@@ -800,44 +800,45 @@ body {
     </button>
 </div>
 
-<!-- Modal do Gerador de Carteirinha -->
+<!-- Modal do Gerador de Carteirinha Oficial de Fã -->
 <div id="modal-carteirinha" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-[#0b0f17] border border-red-500/40 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl text-white my-auto">
-        <button type="button" onclick="fecharModalCarteirinha()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+    <div class="bg-[#0b0f17] border border-red-500/40 rounded-2xl max-w-2xl w-full p-6 relative shadow-2xl text-white my-auto">
+        <button type="button" onclick="fecharModalCarteirinha()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
         <h3 class="font-display text-xl font-black tracking-wider text-white">
-            CARTEIRINHA <span class="text-red-500">NORDIC ROCK FM</span>
+            CARTEIRINHA OFICIAL DE FÃ <span class="text-red-500">NORDIC ROCK FM</span>
         </h3>
         <p class="text-xs text-slate-400 mt-1 mb-4">
-            Preencha seus dados e envie sua foto para emitir sua credencial oficial de ouvinte.
+            Preencha os campos da carteirinha e envie sua foto para gerar e baixar na hora.
         </p>
 
         <form id="form-carteirinha" class="space-y-3">
-            <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Seu Nome ou Apelido Viking</label>
-                <input type="text" id="card-nome" required maxlength="26" placeholder="Ex: Ragnar Silva" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Nome</label>
+                    <input type="text" id="card-nome" required maxlength="32" placeholder="Ex: Ragnar Lothbrok" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Cidade / Estado</label>
+                    <input type="text" id="card-cidade" required maxlength="22" placeholder="Ex: São Paulo / SP" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+                </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Cidade / Estado</label>
-                    <input type="text" id="card-cidade" required maxlength="24" placeholder="Ex: São Paulo, SP" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Tipo Sanguíneo (Seu Estilo de Rock)</label>
+                    <input type="text" id="card-estilo" required maxlength="18" placeholder="Ex: VIKING METAL" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Estilo Favorito</label>
-                    <select id="card-estilo" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
-                        <option value="VIKING METAL">Viking Metal</option>
-                        <option value="NORDIC ROCK">Nordic Rock</option>
-                        <option value="FOLK & PAGAN">Folk &amp; Pagan</option>
-                        <option value="HARD ROCK">Hard Rock</option>
-                    </select>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Banda Favorita</label>
+                    <input type="text" id="card-banda" required maxlength="28" placeholder="Ex: Amon Amarth" class="w-full px-3.5 py-2 rounded-xl bg-black/70 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
                 </div>
             </div>
 
             <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Sua Foto</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Foto do Fã</label>
                 <input type="file" id="card-foto" accept="image/*" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-500/20 file:text-red-300 hover:file:bg-red-500/30">
             </div>
 
@@ -846,11 +847,11 @@ body {
             </button>
         </form>
 
-        <!-- Área de Pré-visualização e Download -->
+        <!-- Pré-visualização e Botão de Download -->
         <div id="resultado-carteirinha" class="hidden mt-5 pt-4 border-t border-white/10 text-center space-y-3">
-            <canvas id="canvas-carteirinha" width="760" height="440" class="w-full rounded-xl border border-red-500/40 shadow-lg"></canvas>
+            <canvas id="canvas-carteirinha" width="1600" height="1064" class="w-full rounded-xl border border-red-500/40 shadow-lg"></canvas>
 
-            <a id="btn-baixar-carteirinha" download="carteirinha-nordic-rock-fm.png" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-rock font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
+            <a id="btn-baixar-carteirinha" download="carteirinha-nordic-rock-fm.png" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-rock font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
                 <i class="fa-solid fa-download"></i> Baixar Carteirinha (PNG)
             </a>
         </div>
@@ -875,124 +876,88 @@ body {
         const nome = document.getElementById('card-nome').value.trim().toUpperCase();
         const cidade = document.getElementById('card-cidade').value.trim().toUpperCase();
         const estilo = document.getElementById('card-estilo').value.trim().toUpperCase();
+        const banda = document.getElementById('card-banda').value.trim().toUpperCase();
         const arquivoFoto = document.getElementById('card-foto').files[0];
 
         if (!arquivoFoto) return;
 
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            const img = new Image();
-            img.onload = function() {
-                desenharCarteirinha(img, nome, cidade, estilo);
+        // 1. Carrega o modelo oficial Carteirinha.jpeg
+        const templateImg = new Image();
+        templateImg.onload = function() {
+            // 2. Lê a foto enviada pelo usuário
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const fotoImg = new Image();
+                fotoImg.onload = function() {
+                    desenharCarteirinhaOficial(templateImg, fotoImg, nome, cidade, estilo, banda);
+                };
+                fotoImg.src = event.target.result;
             };
-            img.src = event.target.result;
+            reader.readAsDataURL(arquivoFoto);
         };
-        reader.readAsDataURL(arquivoFoto);
+        templateImg.onerror = function() {
+            alert('Não foi possível carregar Carteirinha.jpeg. Confira se o arquivo está na pasta principal do GitHub.');
+        };
+        templateImg.src = 'Carteirinha.jpeg';
     });
 
-    function desenharCarteirinha(fotoImg, nome, cidade, estilo) {
+    function desenharCarteirinhaOficial(templateImg, fotoImg, nome, cidade, estilo, banda) {
         const canvas = document.getElementById('canvas-carteirinha');
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
 
-        // 1. Fundo escuro metálico
-        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-        bgGrad.addColorStop(0, '#090c12');
-        bgGrad.addColorStop(0.5, '#141822');
-        bgGrad.addColorStop(1, '#07090d');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
+        // Ajusta o tamanho exato do canvas para a resolução original da arte
+        canvas.width = templateImg.naturalWidth || 1600;
+        canvas.height = templateImg.naturalHeight || 1064;
+        const W = canvas.width;
+        const H = canvas.height;
 
-        // Brilho vermelho sutil no topo
-        const glow = ctx.createRadialGradient(w * 0.75, h * 0.2, 10, w * 0.75, h * 0.2, 320);
-        glow.addColorStop(0, 'rgba(239, 68, 68, 0.25)');
-        glow.addColorStop(1, 'rgba(239, 68, 68, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, w, h);
+        // 1. Desenha o fundo oficial Carteirinha.jpeg
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(templateImg, 0, 0, W, H);
 
-        // 2. Moldura da carteirinha
-        ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(14, 14, w - 28, h - 28);
+        // 2. Encaixa a foto dentro do retângulo "FOTO DO FÃ" (proporcional à arte)
+        const fx = W * 0.089;
+        const fy = H * 0.448;
+        const fw = W * 0.165;
+        const fh = H * 0.415;
 
-        // 3. Cabeçalho da Rádio
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px Cinzel, Georgia, serif';
-        ctx.fillText('NORDIC ROCK FM', 40, 62);
-
-        ctx.fillStyle = '#f87171';
-        ctx.font = 'bold 13px Oswald, sans-serif';
-        ctx.fillText('CREDENCIAL OFICIAL DE OUVINTE  •  O ESPÍRITO DO NORTE AO VIVO', 40, 86);
-
-        // Linha divisória
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(40, 104);
-        ctx.lineTo(w - 40, 104);
-        ctx.stroke();
-
-        // 4. Foto do Ouvinte (recorte quadrado arredondado centralizado)
-        const fx = 42, fy = 128, fSize = 210;
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(fx, fy, fSize, fSize, 18);
+        ctx.rect(fx, fy, fw, fh);
         ctx.clip();
 
-        // Centraliza e preenche sem distorcer (object-fit: cover)
-        const scale = Math.max(fSize / fotoImg.width, fSize / fotoImg.height);
+        // Centraliza e preenche sem esticar (estilo object-fit: cover)
+        const scale = Math.max(fw / fotoImg.width, fh / fotoImg.height);
         const drawW = fotoImg.width * scale;
         const drawH = fotoImg.height * scale;
-        const offsetX = fx + (fSize - drawW) / 2;
-        const offsetY = fy + (fSize - drawH) / 2;
+        const offsetX = fx + (fw - drawW) / 2;
+        const offsetY = fy + (fh - drawH) / 2;
         ctx.drawImage(fotoImg, offsetX, offsetY, drawW, drawH);
         ctx.restore();
 
-        // Borda na foto
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(fx, fy, fSize, fSize, 18);
-        ctx.stroke();
+        // 3. Escreve os dados exatamente acima das linhas vermelhas do modelo
+        ctx.fillStyle = '#f8fafc';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 6;
+        ctx.textBaseline = 'bottom';
 
-        // 5. Dados do Ouvinte à direita da foto
-        const tx = 280;
+        // Tamanho da fonte proporcional à imagem
+        const fontSize = Math.round(W * 0.019);
+        ctx.font = `bold ${fontSize}px Oswald, Arial, sans-serif`;
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('GUERREIRO(A) / OUVINTE', tx, 152);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 26px Oswald, sans-serif';
-        ctx.fillText(nome, tx, 182);
+        // Linha 1: NOME
+        ctx.fillText(nome, W * 0.358, H * 0.488);
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('CIDADE / REINO', tx, 222);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = 'bold 20px Oswald, sans-serif';
-        ctx.fillText(cidade, tx, 248);
+        // Linha 2 (esquerda): CIDADE / ESTADO
+        ctx.fillText(cidade, W * 0.448, H * 0.576);
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('FREQUÊNCIA FAVORITA', tx, 288);
-        ctx.fillStyle = '#f87171';
-        ctx.font = 'bold 20px Oswald, sans-serif';
-        ctx.fillText(estilo, tx, 314);
+        // Linha 2 (direita): TIPO SANGUÍNEO (SEU ESTILO DE ROCK)
+        ctx.fillText(estilo, W * 0.768, H * 0.576);
 
-        // 6. Rodapé com Runas e Registro Único
-        const registro = 'NRFM-' + Math.floor(1000 + Math.random() * 9000);
-        ctx.fillStyle = 'rgba(248, 113, 113, 0.75)';
-        ctx.font = '18px Cinzel, serif';
-        ctx.fillText('ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᛏ ᛟ', 42, 392);
+        // Linha 3: BANDA FAVORITA
+        ctx.fillText(banda, W * 0.448, H * 0.664);
 
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 14px monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText('REGISTRO: ' + registro, w - 42, 392);
-        ctx.textAlign = 'left';
-
-        // 7. Libera o botão de download
+        // 4. Gera o link de download em PNG
         const dataURL = canvas.toDataURL('image/png');
         const btnDownload = document.getElementById('btn-baixar-carteirinha');
         btnDownload.href = dataURL;
