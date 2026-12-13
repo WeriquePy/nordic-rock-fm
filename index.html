@@ -1002,25 +1002,28 @@ body {
         const canvas = document.getElementById('canvas-carteirinha');
         const nomeInput = document.getElementById('card-nome').value.trim().toLowerCase() || 'ouvinte';
         const nomeArquivo = 'carteirinha-' + nomeInput.replace(/\s+/g, '-') + '.png';
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
         canvas.toBlob(async function(blob) {
             if (!blob) return;
 
-            // 1. No celular (iPhone/Android), abre o menu nativo de Salvar/Compartilhar imagem
-            const file = new File([blob], nomeArquivo, { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({
-                        files: [file],
-                        title: 'Carteirinha Nordic Rock FM'
-                    });
-                    return;
-                } catch (err) {
-                    if (err.name === 'AbortError') return;
+            // 1. Apenas no celular (iPhone/Android), abre o menu nativo de Salvar/Compartilhar imagem
+            if (isMobile) {
+                const file = new File([blob], nomeArquivo, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Carteirinha Nordic Rock FM'
+                        });
+                        return;
+                    } catch (err) {
+                        if (err.name === 'AbortError') return;
+                    }
                 }
             }
 
-            // 2. No computador, baixa o arquivo direto na pasta Downloads
+            // 2. No computador, baixa o arquivo direto na pasta Downloads sem abrir janela de compartilhamento
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
@@ -1029,9 +1032,9 @@ body {
             link.click();
             document.body.removeChild(link);
 
-            // 3. Plano B caso o navegador do celular bloqueie o download direto
+            // 3. Plano B caso algum navegador mobile não suporte Web Share
             setTimeout(() => {
-                if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+                if (isMobile) {
                     window.open(url, '_blank');
                 }
                 setTimeout(() => URL.revokeObjectURL(url), 10000);
