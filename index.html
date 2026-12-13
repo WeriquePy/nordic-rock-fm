@@ -886,9 +886,12 @@ body {
         <div id="resultado-carteirinha" class="hidden mt-5 pt-4 border-t border-white/10 text-center space-y-3">
             <canvas id="canvas-carteirinha" width="1600" height="1064" class="w-full rounded-xl border border-red-500/40 shadow-lg"></canvas>
 
-            <a id="btn-baixar-carteirinha" download="carteirinha-nordic-rock-fm.png" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-rock font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
+            <button type="button" id="btn-baixar-carteirinha" onclick="baixarCarteirinha()" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-rock font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
                 <i class="fa-solid fa-download"></i> Baixar Carteirinha (PNG)
-            </a>
+            </button>
+            <p class="text-[11px] text-slate-400">
+                No celular, você também pode segurar o dedo na imagem acima e tocar em <strong>Salvar na Galeria</strong>.
+            </p>
         </div>
     </div>
 </div>
@@ -992,13 +995,48 @@ body {
         // Linha 3: BANDA FAVORITA
         ctx.fillText(banda, W * 0.448, H * 0.664);
 
-        // 4. Gera o link de download em PNG
-        const dataURL = canvas.toDataURL('image/png');
-        const btnDownload = document.getElementById('btn-baixar-carteirinha');
-        btnDownload.href = dataURL;
-        btnDownload.download = 'carteirinha-' + nome.toLowerCase().replace(/\s+/g, '-') + '.png';
+       document.getElementById('resultado-carteirinha').classList.remove('hidden');
+    }
 
-        document.getElementById('resultado-carteirinha').classList.remove('hidden');
+    function baixarCarteirinha() {
+        const canvas = document.getElementById('canvas-carteirinha');
+        const nomeInput = document.getElementById('card-nome').value.trim().toLowerCase() || 'ouvinte';
+        const nomeArquivo = 'carteirinha-' + nomeInput.replace(/\s+/g, '-') + '.png';
+
+        canvas.toBlob(async function(blob) {
+            if (!blob) return;
+
+            // 1. No celular (iPhone/Android), abre o menu nativo de Salvar/Compartilhar imagem
+            const file = new File([blob], nomeArquivo, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Carteirinha Nordic Rock FM'
+                    });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            // 2. No computador, baixa o arquivo direto na pasta Downloads
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = nomeArquivo;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // 3. Plano B caso o navegador do celular bloqueie o download direto
+            setTimeout(() => {
+                if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+                    window.open(url, '_blank');
+                }
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
+            }, 300);
+        }, 'image/png');
     }
 </script>
 </body>
